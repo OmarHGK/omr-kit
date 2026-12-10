@@ -6,7 +6,7 @@
 Built for **Google Antigravity** and compatible with the open [`SKILL.md`](https://agentskills.io) standard.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-6-2ea44f.svg?style=flat-square)](#skills-catalog)
+[![Skills](https://img.shields.io/badge/Skills-7-2ea44f.svg?style=flat-square)](#skills-catalog)
 [![Google Antigravity](https://img.shields.io/badge/Google-Antigravity-4285F4?style=flat-square)](https://antigravity.google)
 [![Agent Skills Spec](https://img.shields.io/badge/Spec-SKILL.md-111111?style=flat-square)](https://agentskills.io)
 [![GitHub Stars](https://img.shields.io/github/stars/OmarHGK/omr-kit?style=flat-square)](https://github.com/OmarHGK/omr-kit/stargazers)
@@ -39,6 +39,7 @@ Select any skill name for its full guide, install commands, and starter prompts.
 | **[`project-spec-planner`](./skills/project-spec-planner/README.md)** | Engineering | Spec-first planner that turns rough ideas or features into scoped MVP specs, trade-off analyses, edge-case audits, and vertical build slices before coding. | [`SKILL.md`](./skills/project-spec-planner/SKILL.md) |
 | **[`root-cause-debugger`](./skills/root-cause-debugger/README.md)** | Engineering | Evidence-first debugger that reproduces failures, proves the root cause before editing, applies minimal fixes, and verifies with regression checks. | [`SKILL.md`](./skills/root-cause-debugger/SKILL.md) |
 | **[`git-commit-and-pr-prep`](./skills/git-commit-and-pr-prep/README.md)** | Engineering | Pre-ship git auditor that catches secrets and debug leftovers, splits mixed diffs into atomic conventional commits, and drafts accurate PR descriptions. | [`SKILL.md`](./skills/git-commit-and-pr-prep/SKILL.md) |
+| **[`frontend-ui-polish`](./skills/frontend-ui-polish/README.md)** | Frontend & Design | UI craft skill with 15 visual aesthetic presets, smart "Best For" matching, Bring-Your-Own-Reference support, complete UI states, and WCAG AA hygiene. | [`SKILL.md`](./skills/frontend-ui-polish/SKILL.md) |
 
 ---
 
@@ -53,6 +54,7 @@ weekly-review-and-sprint   ──▶  Sets weekly outcomes, deadline buffers & d
    daily-production        ──▶  Time-blocks your day with concrete Definitions of Done
      ├── study-companion        (Interactive quizzes, problem-sheet hints & resume points)
      ├── project-spec-planner   (MVP specs & vertical build slices before writing code)
+     ├── frontend-ui-polish     (15 visual UI presets, custom references, states & a11y craft)
      ├── root-cause-debugger    (Evidence-first bug isolation & verified fixes when code breaks)
      └── git-commit-and-pr-prep (Diff hygiene audit, atomic commits & accurate PR descriptions)
 ```
