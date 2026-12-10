@@ -2,103 +2,119 @@
 
 # omr-kit
 
-**Modular, zero-bloat agent skills for Google Antigravity and the open `SKILL.md` standard.**
+**Curated, zero-bloat agent skills for planning, studying, and building.**  
+Built for **Google Antigravity** and compatible with the open [`SKILL.md`](https://agentskills.io) standard.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-3-brightgreen.svg?style=flat-square)](#skills-catalog)
-[![Built for Antigravity](https://img.shields.io/badge/Built%20for-Google%20Antigravity-4285F4?style=flat-square)](https://antigravity.google)
-[![Agent Skills Spec](https://img.shields.io/badge/Spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
+[![Skills](https://img.shields.io/badge/Skills-4-2ea44f.svg?style=flat-square)](#skills-catalog)
+[![Google Antigravity](https://img.shields.io/badge/Google-Antigravity-4285F4?style=flat-square)](https://antigravity.google)
+[![Agent Skills Spec](https://img.shields.io/badge/Spec-SKILL.md-111111?style=flat-square)](https://agentskills.io)
 [![GitHub Stars](https://img.shields.io/github/stars/OmarHGK/omr-kit?style=flat-square)](https://github.com/OmarHGK/omr-kit/stargazers)
 
-[Skills Catalog](#skills-catalog) · [Quick Install](#quick-install) · [How It Works](#how-it-works) · [Structure](#repository-structure) · [Contributing](#adding-a-new-skill)
+[Skills Catalog](#skills-catalog) · [Workflow](#how-the-kit-fits-together) · [Installation](#installation) · [Architecture](#architecture) · [Contributing](#adding-a-skill)
 
 </div>
 
 ---
 
-## Why This Repo?
+## Philosophy
 
-Every skill here follows **progressive disclosure**: your agent only sees a short name and description at startup and loads full instructions, templates, and heuristics *only when triggered*.
+Most skill repositories are dumping grounds of overlapping prompts. **`omr-kit`** is intentionally small, opinionated, and engineered for daily use:
 
-Each skill lives in its own folder with a dedicated **`README.md`** (features, install command, and starter prompts) so you can browse and install **only what you need**.
+- **Zero Bloat:** Every skill solves a recurring workflow with clear behavioral guardrails—no filler, no redundant overlaps.
+- **Progressive Disclosure:** Agents load only lightweight metadata (`name` + `description`) at startup. Full workflows, heuristics (`references/`), and templates (`resources/`) load strictly on demand.
+- **Modular by Default:** Every skill is self-contained with its own `README.md`, install command, and starter prompts so you can install **one skill** or the **entire kit**.
 
 ---
 
 ## Skills Catalog
 
-Click any skill name to view its full guide, install commands, and starter prompts.
+Select any skill name for its full guide, install commands, and starter prompts.
 
-| Skill | Category | Summary | Spec |
+| Skill | Category | What It Does | Spec |
 | :--- | :--- | :--- | :--- |
 | **[`daily-production`](./skills/daily-production/README.md)** | Productivity | Realistic time-blocked daily planning, mid-day replanning, and end-of-day wrap-ups across studies, side projects, and upskilling. | [`SKILL.md`](./skills/daily-production/SKILL.md) |
-| **[`weekly-review-and-sprint`](./skills/weekly-review-and-sprint/README.md)** | Productivity | Weekly retrospective and sprint planner that rolls up daily wrap-ups, backwards-plans deadlines, and sets realistic weekly targets. | [`SKILL.md`](./skills/weekly-review-and-sprint/SKILL.md) |
-| **[`study-companion`](./skills/study-companion/README.md)** | Study Companion | Interactive study partner for quizzes, active recall, lecture summaries, cheat sheets, no-spoiler problem-sheet coaching, and mock mini-exams. | [`SKILL.md`](./skills/study-companion/SKILL.md) |
+| **[`weekly-review-and-sprint`](./skills/weekly-review-and-sprint/README.md)** | Productivity | Weekly retrospective and sprint planner that rolls up daily wrap-ups, backwards-plans deadlines, and caps weekly outcomes. | [`SKILL.md`](./skills/weekly-review-and-sprint/SKILL.md) |
+| **[`study-companion`](./skills/study-companion/README.md)** | Learning | Interactive study partner for active-recall quizzes, lecture breakdowns, cheat sheets, no-spoiler problem-sheet coaching, and mini-exams. | [`SKILL.md`](./skills/study-companion/SKILL.md) |
+| **[`project-spec-planner`](./skills/project-spec-planner/README.md)** | Engineering | Spec-first planner that turns rough ideas or features into scoped MVP specs, trade-off analyses, edge-case audits, and vertical build slices before coding. | [`SKILL.md`](./skills/project-spec-planner/SKILL.md) |
 
 ---
 
-## Quick Install
+## How the Kit Fits Together
 
-Install any individual skill without pulling the entire collection:
+Each skill works standalone, and together they form a clean execution loop:
+
+```text
+weekly-review-and-sprint   ──▶  Sets weekly outcomes, deadline buffers & day-level focus
+          │
+          ▼
+   daily-production        ──▶  Time-blocks your day with concrete Definitions of Done
+     ├── study-companion       (Interactive quizzes, problem-sheet hints & resume points)
+     └── project-spec-planner  (MVP specs & vertical build slices before writing code)
+```
+
+---
+
+## Installation
+
+### Install a Single Skill *(Recommended)*
+
+Pull only the skill you need without installing the full repository:
 
 ```bash
-# Install a single skill (replace <skill-name> with any skill from the catalog)
+# Project-local
 npx skills add OmarHGK/omr-kit --skill <skill-name>
 
-# Install globally across all workspaces
+# Global (available across all workspaces)
 npx skills add OmarHGK/omr-kit --skill <skill-name> -g
 ```
 
-Once installed, invoke it naturally in Antigravity (IDE, App, or `agy` CLI) or name it directly (e.g., *"Use `daily-production` to plan my day"*). See each skill's `README.md` for tailored prompts and alternative install methods (`skills.json` / manual copy).
+Once installed, trigger it naturally in Antigravity (IDE, App, or `agy` CLI) or reference it directly (e.g., *"Use `project-spec-planner` to spec out my CLI tool before we code"*).
 
 <details>
-<summary><strong>Optional: Install the entire collection as an Antigravity plugin</strong></summary>
+<summary><strong>Alternative: Install the full kit as an Antigravity plugin</strong></summary>
 
-If you want every skill in this repository at once via the Antigravity CLI (`agy`):
+Install every skill in `omr-kit` at once using the Antigravity CLI (`agy`):
 
 ```bash
 agy plugin install https://github.com/OmarHGK/omr-kit.git
 ```
 
-Verify installation with `agy plugin list`. Opening this repository directly as a workspace in Antigravity also auto-discovers all skills via [`.agents/skills.json`](./.agents/skills.json).
+Verify with `agy plugin list`. Cloning and opening this repository directly in Antigravity also auto-discovers all skills via [`.agents/skills.json`](./.agents/skills.json).
 
 </details>
 
 ---
 
-## How It Works
+## Architecture
 
-1. **Discovery:** Antigravity reads only the lightweight YAML frontmatter (`name` and `description`) from each installed `SKILL.md` (human `README.md` files are ignored by the agent).
-2. **Activation:** When your prompt matches a skill's description, the agent loads its `SKILL.md` instructions.
-3. **On-Demand Context:** Templates (`resources/`) and deeper playbooks (`references/`) are read only when the workflow calls for them.
-
----
-
-## Repository Structure
+1. **Discovery:** Antigravity indexes only the YAML frontmatter (`name` and `description`) from each `SKILL.md` (`README.md` files are ignored by the agent).
+2. **Activation:** When your prompt matches a skill's trigger description, the agent loads its `SKILL.md` workflow and guardrails.
+3. **On-Demand Context:** Deeper heuristics (`references/`) and reusable templates (`resources/`) are read only when a step calls for them.
 
 ```text
 omr-kit/
 ├── .agents/
-│   └── skills.json                  # Workspace auto-discovery
-├── plugin.json                      # Optional full-bundle plugin manifest
+│   └── skills.json                  # Local workspace auto-discovery
+├── plugin.json                      # Antigravity plugin manifest
 ├── skills/
 │   └── <skill-name>/
-│       ├── README.md                # Human docs, single-skill install & prompts
-│       ├── SKILL.md                 # Agent instructions (YAML frontmatter + steps)
-│       ├── references/              # Optional: deeper playbooks & heuristics
-│       ├── resources/               # Optional: reusable templates & assets
-│       └── scripts/                 # Optional: helper scripts
+│       ├── README.md                # Human guide, single-skill install & prompts
+│       ├── SKILL.md                 # Agent instructions (frontmatter + workflow)
+│       ├── references/              # On-demand heuristics & playbooks
+│       └── resources/               # Reusable Markdown templates
 ├── LICENSE
 └── README.md
 ```
 
 ---
 
-## Adding a New Skill
+## Adding a Skill
 
-1. Create a lowercase, hyphenated folder under `skills/<skill-name>/`.
-2. Add `SKILL.md` with YAML frontmatter (`name` + third-person trigger `description`) and portable, concise instructions.
-3. Add a dedicated `README.md` inside `skills/<skill-name>/` with features, single-skill install instructions, and starter prompts.
-4. Add a row to the [Skills Catalog](#skills-catalog) above.
+1. Create a descriptive, lowercase hyphenated folder under `skills/<skill-name>/`.
+2. Add `SKILL.md` with YAML frontmatter (`name` + third-person trigger `description`) and portable, concise instructions (no hardcoded local paths).
+3. Add a per-skill `README.md` with features, install commands, and starter prompts.
+4. Register the skill in the [Skills Catalog](#skills-catalog) above and update `plugin.json`.
 
 ---
 
