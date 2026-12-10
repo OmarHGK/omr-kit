@@ -10,7 +10,7 @@ Built for **Google Antigravity** and compatible with the open [`SKILL.md`](https
 [![Google Antigravity](https://img.shields.io/badge/Google-Antigravity-4285F4?style=flat-square)](https://antigravity.google)
 [![Agent Skills Spec](https://img.shields.io/badge/Spec-SKILL.md-111111?style=flat-square)](https://agentskills.io)
 
-[Skills Showcase](#skills-showcase) · [Workflow](#how-the-kit-fits-together) · [Installation](#installation) · [Architecture](#architecture) · [Contributing](#adding-a-skill)
+[Skills Showcase](#skills-showcase) · [Workflow](#how-the-kit-fits-together) · [Installation](#installation) · [Architecture](#architecture)
 
 </div>
 
@@ -192,15 +192,6 @@ omr-kit/
 ├── LICENSE
 └── README.md
 ```
-
----
-
-## Adding a Skill
-
-1. Create a descriptive, lowercase hyphenated folder under `skills/<skill-name>/`.
-2. Add `SKILL.md` with YAML frontmatter (`name` + third-person trigger `description`) and portable, concise instructions (no hardcoded local paths).
-3. Add a per-skill `README.md` with features, an example interaction, install commands, and starter prompts.
-4. Register the skill in the [Skills Showcase](#skills-showcase) above and update `plugin.json`.
 
 ---
 
