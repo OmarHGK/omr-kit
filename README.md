@@ -11,6 +11,8 @@ Each skill is self-contained under [`skills/`](./skills/) and follows Antigravit
 | Skill | Category | Description |
 | :--- | :--- | :--- |
 | [`daily-production`](./skills/daily-production/SKILL.md) | Productivity | Realistic time-blocked daily planning, mid-day replanning, and end-of-day wrap-ups across studies, side projects, and upskilling. |
+| [`weekly-review-and-sprint`](./skills/weekly-review-and-sprint/SKILL.md) | Productivity | Weekly retrospective and sprint planner that rolls up daily wrap-ups, backwards-plans deadlines, and sets realistic weekly targets. |
+| [`study-companion`](./skills/study-companion/SKILL.md) | Study Companion | Interactive study partner for quizzes, active recall, lecture summaries, cheat sheets, no-spoiler problem-sheet coaching, and mock mini-exams. |
 
 ---
 
