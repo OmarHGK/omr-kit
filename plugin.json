@@ -1,11 +1,20 @@
 {
   "name": "antigravity-skills",
+  "displayName": "Antigravity Skills",
+  "version": "0.1.0",
+  "description": "A curated collection of reusable Antigravity skills for daily workflows, structured time-blocking, studies, side projects, and upskilling.",
   "author": {
     "name": "OmarHGK",
     "url": "https://github.com/OmarHGK"
   },
+  "homepage": "https://github.com/OmarHGK/antigravity-skills",
   "repository": {
     "type": "git",
     "url": "https://github.com/OmarHGK/antigravity-skills"
-  }
+  },
+  "suggestedPrompts": [
+    "Plan my day using realistic structured time blocks",
+    "Replan the rest of my day based on what I have finished so far",
+    "Run an end-of-day wrap-up and create my carryover list for tomorrow"
+  ]
 }

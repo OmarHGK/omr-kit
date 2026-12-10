@@ -36,17 +36,29 @@ antigravity-skills/
 
 ## Installation & Usage
 
-Clone this repository anywhere on your machine:
+### Option 1: Install Directly via Antigravity CLI (`agy`) *(Recommended)*
+
+Because this repository ships with a valid [`plugin.json`](./plugin.json) manifest at the root, you can install the entire skill collection in one command:
+
+```bash
+agy plugin install https://github.com/OmarHGK/antigravity-skills.git
+```
+
+Verify it's active:
+
+```bash
+agy plugin list
+```
+
+### Option 2: Load Globally via `skills.json` (Track with `git pull`)
+
+Clone the repository anywhere on your machine:
 
 ```bash
 git clone https://github.com/OmarHGK/antigravity-skills.git
 ```
 
-Then choose how you want Antigravity to load the skills:
-
-### Option 1: Load All Skills Globally (Recommended)
-
-Register the cloned `skills/` directory in your global `~/.gemini/config/skills.json` so every skill is available across all workspaces (and updates automatically whenever you `git pull`):
+Then register its `skills/` folder in your global `~/.gemini/config/skills.json` so every skill is available across all workspaces and updates automatically when you `git pull`:
 
 ```json
 {
@@ -71,13 +83,13 @@ You can also filter specific skills using `include_only` or `exclude`:
 }
 ```
 
-### Option 2: Copy a Single Skill
+### Option 3: Copy a Single Skill
 
 Copy any folder from `skills/<skill-name>/` into either:
 - **Global:** `~/.gemini/config/skills/<skill-name>/`
 - **Project-local:** `<your-project>/.agents/skills/<skill-name>/`
 
-### Option 3: Open Directly as a Workspace
+### Option 4: Open Directly as a Workspace
 
 Opening this repository in Antigravity automatically discovers all skills via [`.agents/skills.json`](./.agents/skills.json).
 
