@@ -63,6 +63,29 @@ Copy `skills/code-review-and-security-audit/` into `~/.gemini/config/skills/code
 
 ---
 
+## Example Interaction
+
+**User**
+> Use `code-review-and-security-audit` to review `src/routes/documents.ts` before we merge.
+
+**Agent**
+> ### Code Review & Security Audit — `src/routes/documents.ts`
+> **Verdict:** Request Changes *(1 Critical, 1 High, 1 Medium)*
+>
+> - **[C1] Broken Access Control (IDOR)** — `src/routes/documents.ts:38`  
+>   - **Impact:** `GET /documents/:id` queries by `id` alone without checking `doc.ownerId === req.user.id`, allowing any authenticated user to read another user's private document.  
+>   - **Fix:** Scope the query with `where(and(eq(docs.id, id), eq(docs.ownerId, req.user.id)))` and return `404` when absent.
+> - **[H1] Path Traversal on Export** — `src/routes/documents.ts:74`  
+>   - **Impact:** `path.join(EXPORT_DIR, req.query.name)` allows `../` escape outside `EXPORT_DIR`.  
+>   - **Fix:** Validate with `path.basename()` and verify `resolved.startsWith(path.resolve(EXPORT_DIR))`.
+> - **[M1] N+1 Query in List Endpoint** — `src/routes/documents.ts:19`  
+>   - **Impact:** Fetches tags inside `Promise.all(docs.map(...))` (1 query per document).  
+>   - **Fix:** Batch-fetch tags using `inArray(tags.docId, docIds)`.
+>
+> Want me to apply **C1** and **H1** now and add regression tests?
+
+---
+
 ## Files Included
 
 | File | Purpose |

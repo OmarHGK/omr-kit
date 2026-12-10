@@ -59,6 +59,26 @@ Copy `skills/git-commit-and-pr-prep/` into `~/.gemini/config/skills/git-commit-a
 
 ---
 
+## Example Interaction
+
+**User**
+> Use `git-commit-and-pr-prep` to audit my working tree, flag anything messy, and propose clean atomic commits.
+
+**Agent**
+> ### Pre-Ship Hygiene Audit
+> - **Blocker:** None (no secrets, `.env` files, or merge markers found).
+> - **Cleanup Warning:** Leftover `console.log("DEBUG payload", body)` at `src/api/orders.ts:62` — recommend removing before committing.
+>
+> ### Proposed Atomic Commit Plan (2 Commits)
+> 1. **`fix(orders): validate positive quantity before charging card`**  
+>    Files: `src/api/orders.ts`, `tests/api/orders.test.ts`
+> 2. **`docs(readme): document local Stripe webhook setup`**  
+>    Files: `README.md`
+>
+> Should I remove the leftover `console.log` and create these 2 commits (without pushing)?
+
+---
+
 ## Files Included
 
 | File | Purpose |

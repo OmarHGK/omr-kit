@@ -62,6 +62,34 @@ Copy `skills/codebase-walkthrough/` into `~/.gemini/config/skills/codebase-walkt
 
 ---
 
+## Example Interaction
+
+**User**
+> Use `codebase-walkthrough` to map this repo and tell me where I'd add a CSV export endpoint.
+
+**Agent**
+> ### Codebase Walkthrough — `invoice-api`
+>
+> **Architecture & Flow**
+> ```text
+> HTTP Request ──▶ src/routes/*.ts (Zod validation) ──▶ src/services/*.ts (business rules) ──▶ src/db/queries.ts (Drizzle ORM)
+> ```
+>
+> **High-Leverage Files**
+> - `src/server.ts` — Express bootstrap, auth middleware, and route mounting
+> - `src/routes/invoices.ts` — Invoice REST endpoints & input schemas
+> - `src/services/invoiceService.ts` — Totals, tax math, and formatting helpers
+> - `src/db/schema.ts` — `invoices` and `line_items` table definitions
+>
+> **Where to Edit for CSV Export**
+> | Change | Exact File | Convention to Match |
+> | :--- | :--- | :--- |
+> | Add `GET /invoices/export.csv` route | `src/routes/invoices.ts` | Match `requireAuth` + Zod query filter pattern |
+> | Stream CSV serializer | `src/services/invoiceService.ts` | Reuse `listInvoicesForOrg()` so tenant scoping stays enforced |
+> | Integration test | `tests/routes/invoices.test.ts` | Follow existing `supertest` fixture setup |
+
+---
+
 ## Files Included
 
 | File | Purpose |

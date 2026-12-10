@@ -62,6 +62,27 @@ Copy `skills/daily-production/` into `~/.gemini/config/skills/daily-production/`
 
 ---
 
+## Example Interaction
+
+**User**
+> Use `daily-production` to plan my day from 9:00 AM to 6:00 PM (90/15 blocks). Tasks: ODE Lecture 2 + Sheet 2, finish auth login screen for my side project, 1h TypeScript generics practice, and a class from 1:00–2:30 PM. Detailed study blocks, chat only.
+
+**Agent**
+> ### Daily Plan — 09:00 to 18:00 *(90-min blocks / 15-min breaks)*
+>
+> | Time | Category | Block | Definition of Done |
+> | :--- | :--- | :--- | :--- |
+> | 09:00–10:30 | Study | **ODE — Lecture 2 + Sheet 2 (Q1–Q3)** | Notes summarized + first 3 sheet problems solved without looking at solutions |
+> | 10:45–12:15 | Side Project | **Auth Login Screen** | Form validation, error state, and successful redirect verified locally |
+> | 13:00–14:30 | Fixed | **University Class** | — |
+> | 14:45–16:15 | Study | **ODE — Sheet 2 (Q4–Q6)** | Remaining problems attempted + weak spots logged for review |
+> | 16:30–17:30 | Upskilling | **TypeScript Generics** | Complete 5 typed utility exercises + 3-bullet takeaway note |
+> | 17:30–18:00 | Buffer | **Slack / Wrap-Up** | Absorb overruns + log exact carryover resume point |
+>
+> **Overflow / Backlog:** None today — schedule stays within realistic capacity with a 30-min buffer preserved.
+
+---
+
 ## Files Included
 
 | File | Purpose |

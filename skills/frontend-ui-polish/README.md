@@ -94,6 +94,22 @@ Copy `skills/frontend-ui-polish/` into `~/.gemini/config/skills/frontend-ui-poli
 
 ---
 
+## Example Interaction
+
+**User**
+> Use `frontend-ui-polish` to redesign my university study-focus tracker dashboard (`src/pages/Focus.tsx`). Recommend the best aesthetic directions before editing.
+
+**Agent**
+> Based on your product (a daily focus & study tracker), here are the **top 3 presets** from `catalog.md`:
+>
+> 1. **`nordic-calm`** — Serene cool mist neutrals + muted sage accents; ideal for sustained distraction-free studying.
+> 2. **`warm-consumer`** — Warm cream canvas, tactile rounded cards, and encouraging streak rings.
+> 3. **`tactile-apple`** — Calm depth, frosted sticky navigation, and crisp airy hierarchy.
+>
+> Reply with one of these (or any of the 15 presets), describe your own vibe, or upload a reference screenshot. Once picked, I'll load only that preset, upgrade `Focus.tsx` with loading/empty/error states and WCAG AA contrast, and visually verify desktop + mobile if your dev server is running.
+
+---
+
 ## Files Included
 
 | Path | Purpose |

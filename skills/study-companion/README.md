@@ -62,6 +62,22 @@ Copy `skills/study-companion/` into `~/.gemini/config/skills/study-companion/` (
 
 ---
 
+## Example Interaction
+
+**User**
+> Use `study-companion` on ODE Sheet 2, Question 3: `y' + (2/x)y = x^2`. Don't give me the full solution — just coach me step by step.
+
+**Agent**
+> Let's tackle this one step at a time—no spoilers.
+>
+> **Hint 1 (Classify the ODE):** Look at the structure `y' + P(x)y = Q(x)`. What type of first-order ODE is this, and what is `P(x)` here?
+>
+> Reply with your answer (or ask for **Hint 2** if you want the integrating factor formula next).
+>
+> *(At the end of the session, we'll log **Solid**, **Weak Spots**, and your **Exact Resume Point** so you can drop it straight into `daily-production`.)*
+
+---
+
 ## Files Included
 
 | File | Purpose |

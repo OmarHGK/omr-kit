@@ -64,6 +64,27 @@ Copy `skills/project-spec-planner/` into `~/.gemini/config/skills/project-spec-p
 
 ---
 
+## Example Interaction
+
+**User**
+> Use `project-spec-planner` to spec out a lightweight CLI habit tracker that stores everything in local Markdown files. Keep it simple, solo use, Node/TypeScript.
+
+**Agent**
+> ### Project Spec: `habit-md` *(Draft — Awaiting Approval; no source files edited)*
+>
+> - **Core Loop (v1):** Run `habit check "Reading"` from any terminal → appends today's date to a clean local `habits.md` log and prints your updated streak.
+> - **In Scope (v1):** `init`, `add`, `check`, and `status` commands; deterministic Markdown table parser/writer; local config path.
+> - **Explicit Non-Goals (v2+):** Cloud sync, web dashboard, multi-user accounts, push notifications.
+> - **Key Trade-Off (Storage Format):** *Markdown checklist per day* vs. *Single Markdown table per month*. **Recommendation:** Monthly Markdown table — human-readable in Obsidian/VS Code and trivial to parse safely.
+> - **Vertical Build Slices:**
+>   1. **Slice 1 (Walking Skeleton):** CLI entry + `habit init` creates `habits.md`. *DoD:* Running `habit init` in a temp dir creates a valid template file.
+>   2. **Slice 2 (Check & Streak):** `habit check <name>` updates today's row idempotently and computes current streak. *DoD:* Unit tests pass for consecutive days, missed days, and duplicate checks.
+>   3. **Slice 3 (Status & Edge Cases):** `habit status` prints clean table + handles missing/corrupted files gracefully.
+>
+> Review the spec — want to adjust scope, save to `docs/spec.md`, or start implementing **Slice 1**?
+
+---
+
 ## Files Included
 
 | File | Purpose |

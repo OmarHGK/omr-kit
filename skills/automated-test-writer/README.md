@@ -63,6 +63,23 @@ Copy `skills/automated-test-writer/` into `~/.gemini/config/skills/automated-tes
 
 ---
 
+## Example Interaction
+
+**User**
+> Use `automated-test-writer` to add behavior-first tests for `src/services/discount.ts` and run the suite.
+
+**Agent**
+> Detected **Vitest** (`npm test`) and matched conventions in `tests/services/`.
+>
+> **Added `tests/services/discount.test.ts` (9 behavior-first tests, zero internal mocks):**
+> - **Happy Paths:** Applies percentage and fixed-amount coupons accurately with currency rounding.
+> - **Boundaries:** Handles `0%`, `100%` (clamped at `$0.00`, never negative), empty cart, and exact expiry timestamp (using controlled fake clock).
+> - **Failure Paths:** Rejects expired codes, unknown codes, and non-stackable coupon combinations with typed domain errors.
+>
+> **Verification:** `npx vitest run tests/services/discount.test.ts` — **9/9 passed** (142ms).
+
+---
+
 ## Files Included
 
 | File | Purpose |

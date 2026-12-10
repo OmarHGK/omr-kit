@@ -60,6 +60,25 @@ Copy `skills/root-cause-debugger/` into `~/.gemini/config/skills/root-cause-debu
 
 ---
 
+## Example Interaction
+
+**User**
+> Use `root-cause-debugger` — our `auth.refresh.test.ts` fails intermittently with `401 Unauthorized` and I don't want random retries slapped on it.
+
+**Agent**
+> **1. Reproduction & Evidence (Before Editing)**  
+> Ran `npx vitest run tests/auth.refresh.test.ts` — failed on 2 of 5 runs with `401` inside `refreshSession()`. Logging the JWT `exp` vs. `Date.now()` showed two concurrent API calls both saw an expired token and triggered `POST /auth/refresh` simultaneously; the second request sent the already-rotated refresh token and got rejected.
+>
+> **2. Root Cause**  
+> `src/auth/client.ts:44` does not deduplicate concurrent refresh calls—every in-flight `401` triggers a separate token rotation race.
+>
+> **3. Minimal Fix & Regression Check**  
+> - Shared a single in-flight `refreshPromise` in `src/auth/client.ts` (cleared in `finally`).  
+> - Added a deterministic concurrent-401 regression test in `tests/auth.refresh.test.ts`.  
+> - Verified: `npx vitest run` — **24/24 passed** across 10 consecutive runs.
+
+---
+
 ## Files Included
 
 | File | Purpose |

@@ -60,6 +60,31 @@ Copy `skills/weekly-review-and-sprint/` into `~/.gemini/config/skills/weekly-rev
 
 ---
 
+## Example Interaction
+
+**User**
+> Use `weekly-review-and-sprint` to plan next week. Hard deadlines: ODE Quiz on Thursday and OS Lab 3 due Friday 11:59 PM. I also want to ship v1 of my CLI tool and refactor my old portfolio.
+
+**Agent**
+> ### Weekly Sprint Plan (Capped at 3 Outcomes)
+>
+> **Top 3 Outcomes**
+> 1. **ODE Quiz Readiness** *(Soft deadline: Wed evening — 24h buffer)* — Complete Sheets 1–3 + 1 timed mini-exam.
+> 2. **OS Lab 3 Submitted** *(Soft deadline: Thu evening — 24h buffer)* — Pass all starter & edge-case tests.
+> 3. **CLI Tool v1 Shipped** — Core command + README + tagged release.
+>
+> **Day-by-Day Focus Map**
+> - **Mon:** ODE Sheet 1–2 + OS Lab 3 design & setup
+> - **Tue:** OS Lab 3 core implementation + ODE Sheet 3
+> - **Wed:** ODE timed mini-exam (soft deadline) + OS Lab 3 edge cases
+> - **Thu:** **ODE Quiz** + OS Lab 3 final pass & submit (24h early)
+> - **Fri–Sat:** CLI Tool v1 vertical slices + release
+> - **Sun:** Light buffer & weekly wrap-up
+>
+> **Explicitly Parked (Not This Week):** *Old portfolio refactor* — deferred to protect exam and lab deadlines.
+
+---
+
 ## Files Included
 
 | File | Purpose |
