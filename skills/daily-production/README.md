@@ -24,10 +24,10 @@ Plan, replan, and wrap up your day using realistic, structured time blocks acros
 
 ```bash
 # Project-local
-npx skills add OmarHGK/antigravity-skills --skill daily-production
+npx skills add OmarHGK/omr-kit --skill daily-production
 
 # Global (all workspaces)
-npx skills add OmarHGK/antigravity-skills --skill daily-production -g
+npx skills add OmarHGK/omr-kit --skill daily-production -g
 ```
 
 ### Option 2: Selective Load via Antigravity `skills.json`
@@ -38,7 +38,7 @@ Add to `~/.gemini/config/skills.json`:
 {
   "entries": [
     {
-      "path": "/absolute/path/to/antigravity-skills/skills",
+      "path": "/absolute/path/to/omr-kit/skills",
       "include_only": ["daily-production"]
     }
   ]

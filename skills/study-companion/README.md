@@ -22,10 +22,10 @@ An interactive, adaptive **study partner** for university courses, lectures, pro
 
 ```bash
 # Project-local
-npx skills add OmarHGK/antigravity-skills --skill study-companion
+npx skills add OmarHGK/omr-kit --skill study-companion
 
 # Global (all workspaces)
-npx skills add OmarHGK/antigravity-skills --skill study-companion -g
+npx skills add OmarHGK/omr-kit --skill study-companion -g
 ```
 
 ### Option 2: Selective Load via Antigravity `skills.json`
@@ -36,7 +36,7 @@ Add to `~/.gemini/config/skills.json`:
 {
   "entries": [
     {
-      "path": "/absolute/path/to/antigravity-skills/skills",
+      "path": "/absolute/path/to/omr-kit/skills",
       "include_only": ["study-companion"]
     }
   ]

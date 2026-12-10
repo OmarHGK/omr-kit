@@ -1,16 +1,16 @@
 {
-  "name": "antigravity-skills",
-  "displayName": "Antigravity Skills",
+  "name": "omr-kit",
+  "displayName": "omr-kit",
   "version": "0.2.0",
-  "description": "A curated collection of reusable Antigravity skills for daily time-blocking, weekly reviews, interactive studying, side projects, and upskilling.",
+  "description": "A curated collection of reusable agent skills for daily time-blocking, weekly reviews, interactive studying, side projects, and upskilling.",
   "author": {
     "name": "OmarHGK",
     "url": "https://github.com/OmarHGK"
   },
-  "homepage": "https://github.com/OmarHGK/antigravity-skills",
+  "homepage": "https://github.com/OmarHGK/omr-kit",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OmarHGK/antigravity-skills"
+    "url": "https://github.com/OmarHGK/omr-kit"
   },
   "suggestedPrompts": [
     "Plan my day using realistic structured time blocks",

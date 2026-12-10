@@ -1,6 +1,6 @@
 <div align="center">
 
-# Antigravity Skills
+# omr-kit
 
 **Modular, zero-bloat agent skills for Google Antigravity and the open `SKILL.md` standard.**
 
@@ -8,7 +8,7 @@
 [![Skills](https://img.shields.io/badge/Skills-3-brightgreen.svg?style=flat-square)](#skills-catalog)
 [![Built for Antigravity](https://img.shields.io/badge/Built%20for-Google%20Antigravity-4285F4?style=flat-square)](https://antigravity.google)
 [![Agent Skills Spec](https://img.shields.io/badge/Spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
-[![GitHub Stars](https://img.shields.io/github/stars/OmarHGK/antigravity-skills?style=flat-square)](https://github.com/OmarHGK/antigravity-skills/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/OmarHGK/omr-kit?style=flat-square)](https://github.com/OmarHGK/omr-kit/stargazers)
 
 [Skills Catalog](#skills-catalog) · [Quick Install](#quick-install) · [How It Works](#how-it-works) · [Structure](#repository-structure) · [Contributing](#adding-a-new-skill)
 
@@ -42,10 +42,10 @@ Install any individual skill without pulling the entire collection:
 
 ```bash
 # Install a single skill (replace <skill-name> with any skill from the catalog)
-npx skills add OmarHGK/antigravity-skills --skill <skill-name>
+npx skills add OmarHGK/omr-kit --skill <skill-name>
 
 # Install globally across all workspaces
-npx skills add OmarHGK/antigravity-skills --skill <skill-name> -g
+npx skills add OmarHGK/omr-kit --skill <skill-name> -g
 ```
 
 Once installed, invoke it naturally in Antigravity (IDE, App, or `agy` CLI) or name it directly (e.g., *"Use `daily-production` to plan my day"*). See each skill's `README.md` for tailored prompts and alternative install methods (`skills.json` / manual copy).
@@ -56,7 +56,7 @@ Once installed, invoke it naturally in Antigravity (IDE, App, or `agy` CLI) or n
 If you want every skill in this repository at once via the Antigravity CLI (`agy`):
 
 ```bash
-agy plugin install https://github.com/OmarHGK/antigravity-skills.git
+agy plugin install https://github.com/OmarHGK/omr-kit.git
 ```
 
 Verify installation with `agy plugin list`. Opening this repository directly as a workspace in Antigravity also auto-discovers all skills via [`.agents/skills.json`](./.agents/skills.json).
@@ -76,7 +76,7 @@ Verify installation with `agy plugin list`. Opening this repository directly as 
 ## Repository Structure
 
 ```text
-antigravity-skills/
+omr-kit/
 ├── .agents/
 │   └── skills.json                  # Workspace auto-discovery
 ├── plugin.json                      # Optional full-bundle plugin manifest
