@@ -10,7 +10,7 @@
 [![Agent Skills Spec](https://img.shields.io/badge/Spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 [![GitHub Stars](https://img.shields.io/github/stars/OmarHGK/antigravity-skills?style=flat-square)](https://github.com/OmarHGK/antigravity-skills/stargazers)
 
-[Skills Catalog](#skills-catalog) · [Install a Skill](#install-a-single-skill) · [How It Works](#how-it-works) · [Structure](#repository-structure) · [Contributing](#adding-a-new-skill)
+[Skills Catalog](#skills-catalog) · [Install a Skill](#install-a-single-skill) · [Usage Prompts](#usage--starter-prompts) · [How It Works](#how-it-works) · [Structure](#repository-structure) · [Contributing](#adding-a-new-skill)
 
 </div>
 
@@ -111,6 +111,34 @@ agy plugin list
 Opening this repository directly as a workspace in Antigravity also auto-discovers all skills via [`.agents/skills.json`](./.agents/skills.json).
 
 </details>
+
+---
+
+## Usage & Starter Prompts
+
+Once a skill is installed, Antigravity (IDE, App, or `agy` CLI) activates it automatically when your prompt matches the skill's description—or you can name the skill explicitly (e.g., *"Use `daily-production` to..."*).
+
+### `daily-production`
+- **Morning kickoff:**
+  > *"Use `daily-production` to plan my day. Tasks: ODE (Lecture 1 + Sheet 1), build the auth screen for my side project, and 1 hour of TypeScript upskilling."*
+- **Mid-day replan:**
+  > *"Use `daily-production` to replan the rest of my day — it's 2:30 PM, I finished ODE Lecture 1, and I need to wrap up by 7:00 PM."*
+- **End-of-day wrap-up:**
+  > *"Run an end-of-day wrap-up with `daily-production` and build my carryover list for tomorrow."*
+
+### `weekly-review-and-sprint`
+- **Full weekly review + next week's sprint:**
+  > *"Use `weekly-review-and-sprint` to review my daily wrap-ups from this week and plan next week's sprint. I have an ODE quiz on Wednesday and want to ship v1 of my side project."*
+- **Sprint planning only:**
+  > *"Plan my upcoming weekly sprint with `weekly-review-and-sprint` — here are my course deadlines and project backlog."*
+
+### `study-companion`
+- **Interactive quiz:**
+  > *"Use `study-companion` as my study partner for ODE Lecture 2. Quiz me one question at a time and track my weak spots."*
+- **No-spoiler problem-sheet coaching:**
+  > *"Help me work through `sheet-1.pdf` using `study-companion` — give me hints step by step without spoiling the full solution."*
+- **Summary & cheat sheet:**
+  > *"Use `study-companion` to summarize my lecture notes and save a 'when to use what' formula cheat sheet to `ode-lec2-cheatsheet.md`."*
 
 ---
 
