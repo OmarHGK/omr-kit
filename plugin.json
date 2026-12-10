@@ -1,8 +1,8 @@
 {
   "name": "omr-kit",
   "displayName": "omr-kit",
-  "version": "0.7.0",
-  "description": "A curated, zero-bloat collection of reusable agent skills for daily time-blocking, weekly reviews, interactive studying, codebase onboarding, spec-first planning, frontend UI craft, root-cause debugging, and clean git shipping.",
+  "version": "1.0.0",
+  "description": "A curated, zero-bloat 10-skill toolkit for Google Antigravity and SKILL.md — covering daily planning, weekly sprints, studying, codebase onboarding, spec-first design, frontend UI craft, debugging, testing, security reviews, and clean git shipping.",
   "author": {
     "name": "OmarHGK",
     "url": "https://github.com/OmarHGK"
@@ -20,6 +20,8 @@
     "Spec out this project idea into an MVP and vertical build plan before we write code",
     "Polish this UI — recommend the best aesthetic presets for my app before editing",
     "Find the true root cause of this failing test before editing any code",
+    "Write behavior-first unit and integration tests for this module and run the suite",
+    "Review my branch for security vulnerabilities, logic bugs, and performance issues",
     "Audit my git diff, split clean atomic commits, and draft a PR description"
   ]
 }
