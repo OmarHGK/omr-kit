@@ -1,8 +1,8 @@
 {
   "name": "omr-kit",
   "displayName": "omr-kit",
-  "version": "0.4.0",
-  "description": "A curated, zero-bloat collection of reusable agent skills for daily time-blocking, weekly reviews, interactive studying, spec-first project planning, and root-cause debugging.",
+  "version": "0.5.0",
+  "description": "A curated, zero-bloat collection of reusable agent skills for daily time-blocking, weekly reviews, interactive studying, spec-first project planning, root-cause debugging, and clean git shipping.",
   "author": {
     "name": "OmarHGK",
     "url": "https://github.com/OmarHGK"
@@ -17,6 +17,7 @@
     "Run a weekly review and plan my sprint for next week",
     "Be my study partner for this lecture — quiz me and build a cheat sheet",
     "Spec out this project idea into an MVP and vertical build plan before we write code",
-    "Find the true root cause of this failing test before editing any code"
+    "Find the true root cause of this failing test before editing any code",
+    "Audit my git diff, split clean atomic commits, and draft a PR description"
   ]
 }
