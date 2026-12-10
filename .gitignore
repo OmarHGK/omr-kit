@@ -12,3 +12,6 @@ desktop.ini
 *.local
 scratch/
 tmp/
+
+# Local skill development memory
+SKILL_DEV_MEMORY.md
